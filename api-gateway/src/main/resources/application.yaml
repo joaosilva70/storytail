@@ -1,0 +1,105 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        # User Service
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/api/users/**
+          filters:
+            - StripPrefix=0
+
+        # Story Service
+        - id: story-service
+          uri: lb://STORY-SERVICE
+          predicates:
+            - Path=/api/stories/**
+          filters:
+            - StripPrefix=0
+
+        # Story Generator Service
+        - id: story-generator-service
+          uri: lb://STORY-GENERATOR-SERVICE
+          predicates:
+            - Path=/api/generator/**
+          filters:
+            - StripPrefix=0
+
+        # Illustration Service
+        - id: illustration-service
+          uri: lb://ILLUSTRATION-SERVICE
+          predicates:
+            - Path=/api/illustrations/**
+          filters:
+            - StripPrefix=0
+
+        # Image Editor Service
+        - id: image-editor-service
+          uri: lb://IMAGE-EDITOR-SERVICE
+          predicates:
+            - Path=/api/editor/**
+          filters:
+            - StripPrefix=0
+
+        # Book Composer Service
+        - id: book-composer-service
+          uri: lb://BOOK-COMPOSER-SERVICE
+          predicates:
+            - Path=/api/composer/**
+          filters:
+            - StripPrefix=0
+
+      globalcors:
+        cors-configurations:
+          "[/**]":
+            allowed-origins: "*"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowed-headers: "*"
+            allow-credentials: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    fetch-registry: true
+    register-with-eureka: true
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 10
+    lease-expiration-duration-in-seconds: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.storytail.gateway: INFO

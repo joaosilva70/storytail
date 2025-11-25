@@ -1,0 +1,11 @@
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+  instance:
+    hostname: api-gateway
+    prefer-ip-address: false
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO

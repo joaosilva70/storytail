@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: user-service-config
+  namespace: storytail
+  labels:
+    app: user-service
+data:
+  # Database Configuration
+  database.url: "jdbc:postgresql://postgres-service:5432/storytail_users"
+
+  # JWT Configuration
+  jwt.expiration: "3600000"
+  jwt.refresh-expiration: "86400000"
+
+  # MinIO Configuration
+  minio.endpoint: "http://minio-service:9000"
+  minio.bucket-name: "storytail-photos"
+
+  # Eureka Configuration
+  eureka.url: "http://eureka-server:8761/eureka/"
+
+  # Logging Configuration
+  logging.level.root: "INFO"
+  logging.level.com.storytail.user: "INFO"
+
+  # Spring Configuration
+  spring.jpa.hibernate.ddl-auto: "update"
+  spring.jpa.show-sql: "false"

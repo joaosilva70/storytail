@@ -1,0 +1,260 @@
+{
+  "rabbit_version": "3.13.0",
+  "rabbitmq_version": "3.13.0",
+  "product_name": "RabbitMQ",
+  "product_version": "3.13.0",
+  "vhosts": [
+    {
+      "name": "/"
+    }
+  ],
+  "parameters": [],
+  "global_parameters": [
+    {
+      "name": "internal_cluster_id",
+      "value": "rabbitmq-cluster-id-storytail-dev"
+    }
+  ],
+  "policies": [],
+  "queues": [
+    {
+      "name": "story.created.queue",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 86400000,
+        "x-max-length": 10000,
+        "x-dead-letter-exchange": "storytail.dlx",
+        "x-dead-letter-routing-key": "story.created.dlq"
+      }
+    },
+    {
+      "name": "story.text.generated.queue",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 86400000,
+        "x-max-length": 10000,
+        "x-dead-letter-exchange": "storytail.dlx",
+        "x-dead-letter-routing-key": "story.text.generated.dlq"
+      }
+    },
+    {
+      "name": "illustration.generated.queue",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 86400000,
+        "x-max-length": 10000,
+        "x-dead-letter-exchange": "storytail.dlx",
+        "x-dead-letter-routing-key": "illustration.generated.dlq"
+      }
+    },
+    {
+      "name": "image.edited.queue",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 86400000,
+        "x-max-length": 10000,
+        "x-dead-letter-exchange": "storytail.dlx",
+        "x-dead-letter-routing-key": "image.edited.dlq"
+      }
+    },
+    {
+      "name": "book.composed.queue",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 86400000,
+        "x-max-length": 10000,
+        "x-dead-letter-exchange": "storytail.dlx",
+        "x-dead-letter-routing-key": "book.composed.dlq"
+      }
+    },
+    {
+      "name": "story.created.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 604800000,
+        "x-max-length": 1000
+      }
+    },
+    {
+      "name": "story.text.generated.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 604800000,
+        "x-max-length": 1000
+      }
+    },
+    {
+      "name": "illustration.generated.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 604800000,
+        "x-max-length": 1000
+      }
+    },
+    {
+      "name": "image.edited.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 604800000,
+        "x-max-length": 1000
+      }
+    },
+    {
+      "name": "book.composed.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-message-ttl": 604800000,
+        "x-max-length": 1000
+      }
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "storytail.story.exchange",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "storytail.illustration.exchange",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "storytail.image.exchange",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "storytail.book.exchange",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "storytail.dlx",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "storytail.story.exchange",
+      "vhost": "/",
+      "destination": "story.created.queue",
+      "destination_type": "queue",
+      "routing_key": "story.created",
+      "arguments": {}
+    },
+    {
+      "source": "storytail.story.exchange",
+      "vhost": "/",
+      "destination": "story.text.generated.queue",
+      "destination_type": "queue",
+      "routing_key": "story.text.generated",
+      "arguments": {}
+    },
+    {
+      "source": "storytail.illustration.exchange",
+      "vhost": "/",
+      "destination": "illustration.generated.queue",
+      "destination_type": "queue",
+      "routing_key": "illustration.generated",
+      "arguments": {}
+    },
+    {
+      "source": "storytail.image.exchange",
+      "vhost": "/",
+      "destination": "image.edited.queue",
+      "destination_type": "queue",
+      "routing_key": "image.edited",
+      "arguments": {}
+    },
+    {
+      "source": "storytail.book.exchange",
+      "vhost": "/",
+      "destination": "book.composed.queue",
+      "destination_type": "queue",
+      "routing_key": "book.composed",
+      "arguments": {}
+    },
+    {
+      "source": "storytail.dlx",
+      "vhost": "/",
+      "destination": "story.created.dlq",
+      "destination_type": "queue",
+      "routing_key": "story.created.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "storytail.dlx",
+      "vhost": "/",
+      "destination": "story.text.generated.dlq",
+      "destination_type": "queue",
+      "routing_key": "story.text.generated.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "storytail.dlx",
+      "vhost": "/",
+      "destination": "illustration.generated.dlq",
+      "destination_type": "queue",
+      "routing_key": "illustration.generated.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "storytail.dlx",
+      "vhost": "/",
+      "destination": "image.edited.dlq",
+      "destination_type": "queue",
+      "routing_key": "image.edited.dlq",
+      "arguments": {}
+    },
+    {
+      "source": "storytail.dlx",
+      "vhost": "/",
+      "destination": "book.composed.dlq",
+      "destination_type": "queue",
+      "routing_key": "book.composed.dlq",
+      "arguments": {}
+    }
+  ]
+}

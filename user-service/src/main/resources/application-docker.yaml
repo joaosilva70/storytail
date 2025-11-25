@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/storytail_users
+    username: storytail
+    password: storytail123
+    driver-class-name: org.postgresql.Driver
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-server:8761/eureka/
+  instance:
+    hostname: user-service
+    prefer-ip-address: false
+
+logging:
+  level:
+    com.storytail.user: INFO
+
+# MinIO Configuration (Docker)
+minio:
+  endpoint: http://minio:9000
+  access-key: storytail
+  secret-key: storytail123
+  bucket-name: storytail-photos
+
+# JWT Configuration (Docker)
+jwt:
+  secret: ${JWT_SECRET:storytail-docker-secret-key-change-in-production-min-256-bits}
+  expiration: 3600000
+  refresh-expiration: 86400000

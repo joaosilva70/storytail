@@ -1,0 +1,57 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres-service.storytail.svc.cluster.local:5432/storytail_stories
+  
+  rabbitmq:
+    host: rabbitmq-service.storytail.svc.cluster.local
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://eureka-service.storytail.svc.cluster.local:8761/eureka/
+  instance:
+    prefer-ip-address: false
+    hostname: story-service
+```
+
+---
+
+## 8️⃣ .GITIGNORE
+
+Crie `.gitignore`:
+```
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Mac ###
+.DS_Store

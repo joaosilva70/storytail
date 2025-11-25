@@ -1,0 +1,301 @@
+{
+  "info": {
+    "name": "User Service - StoryTail",
+    "description": "API collection for User Service authentication and management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userType\": \"FATHER\",\n  \"name\": \"João Silva\",\n  \"email\": \"joao@test.com\",\n  \"phone\": \"+351912345678\",\n  \"password\": \"Senha123\",\n  \"passwordConfirmation\": \"Senha123\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/register",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set(\"JWT_TOKEN\", jsonData.token);",
+                  "    pm.environment.set(\"REFRESH_TOKEN\", jsonData.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"joao@test.com\",\n  \"password\": \"Senha123\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/login",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "login"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.environment.set(\"JWT_TOKEN\", jsonData.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{REFRESH_TOKEN}}\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/token/refresh",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "token", "refresh"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Management",
+      "item": [
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{JWT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{JWT_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"João Pedro Silva\",\n  \"phone\": \"+351919876543\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{JWT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Child Management",
+      "item": [
+        {
+          "name": "Upload Photo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{JWT_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/1/children/upload-photo",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "1", "children", "upload-photo"]
+            }
+          }
+        },
+        {
+          "name": "Register Child",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{JWT_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sofia\",\n  \"age\": 6,\n  \"specialNeeds\": \"ADHD\",\n  \"adhdType\": \"COMBINED\",\n  \"desiredLesson\": \"Aprender sobre empatia e respeito\",\n  \"specialInterests\": \"Animais, natureza, desenhar\",\n  \"storyStyle\": \"ANIME\",\n  \"readingDevice\": \"TABLET\",\n  \"photoUrl\": \"http://localhost:9000/storytail-photos/example.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/1/children",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "1", "children"]
+            }
+          }
+        },
+        {
+          "name": "List Children",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{JWT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/1/children",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "1", "children"]
+            }
+          }
+        },
+        {
+          "name": "Get Child",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{JWT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/1/children/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "1", "children", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Child",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{JWT_TOKEN}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"age\": 7,\n  \"desiredLesson\": \"Coragem e resiliência\",\n  \"storyStyle\": \"CARTOON\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/1/children/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "1", "children", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Child",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{JWT_TOKEN}}"
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/1/children/1",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "users", "1", "children", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

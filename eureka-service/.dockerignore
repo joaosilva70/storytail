@@ -1,0 +1,36 @@
+# Source files
+src/
+.mvn/
+
+# Build files
+target/classes/
+target/test-classes/
+target/maven-status/
+target/generated-sources/
+target/generated-test-sources/
+
+# Documentation
+*.md
+HELP.md
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Maven wrapper
+mvnw
+mvnw.cmd
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Scripts
+*.sh
+*.bat
